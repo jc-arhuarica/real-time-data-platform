@@ -1,0 +1,32 @@
+services:
+
+  sqlserver:
+
+    image: mcr.microsoft.com/mssql/server:2022-latest
+
+    container_name: sqlserver
+
+    restart: unless-stopped
+
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: ${SA_PASSWORD}
+      MSSQL_AGENT_ENABLED: "true"
+
+    ports:
+      - "1433:1433"
+
+    volumes:
+      - ./data/sqlserver:/var/opt/mssql
+      - ../sql:/sql
+      - ./init:/docker-init
+
+    command:
+      - /bin/bash
+      - /docker-init/start.sh
+
+    networks:
+      - realtime
+
+networks:
+  realtime:

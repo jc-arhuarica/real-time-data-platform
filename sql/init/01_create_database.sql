@@ -1,0 +1,7 @@
+IF DB_ID('RetailDB') IS NULL
+BEGIN
+
+CREATE DATABASE RetailDB;
+
+END
+GO

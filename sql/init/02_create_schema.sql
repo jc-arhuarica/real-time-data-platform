@@ -1,0 +1,5 @@
+USE RetailDB;
+GO
+
+CREATE SCHEMA sales;
+GO

@@ -1,0 +1,10 @@
+pyodbc
+faker
+pandas
+python-dotenv
+boto3
+snowflake-connector-python
+dbt-core
+dbt-snowflake
+black
+pytest
